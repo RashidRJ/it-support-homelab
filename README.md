@@ -1,7 +1,7 @@
 # IT Support Home Lab
 
 A virtual lab I made to practice Windows Server admin, Active Directory, and common help desk troubleshooting.
-Everything runs in VirtualBox on my own computer, and I documented each step, including what went wrong and how I fixed it.
+Everything runs in VirtualBox on my own computer, and I documented each step, including what went wrong, how I fixed it, and what I practiced.
 
 ## Lab Environment
 
