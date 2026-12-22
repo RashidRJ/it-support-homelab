@@ -86,7 +86,7 @@ nslookup google.com
 
 - VM creation, NAT and internal networking, snapshots
 - Static IP addressing and basic TCP/IP troubleshooting (`ipconfig`, `ping`, `nslookup`)
-- Active Directory Domain Services: forest creation, domain controller promotion
+- Active Directory Domain Services
 - DNS configuration and forwarders
 - User, group, and OU management in Active Directory
 - Documenting and troubleshooting
