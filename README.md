@@ -115,3 +115,68 @@ nslookup lab.local
 ### Issue I ran into
 Although there weren't many problems on this section, I ran into the issue where the client VM could not reach the DHCP server, so Windows
 assigned itself an address. To fix this, I matched the `labnet` adapter name on both VMs then ran `ipconfig /release` & `ipconfig /renew`.
+
+---
+<b>
+
+## File Shares and Permissions
+
+### Steps
+
+- Created a `Groups` OU with global groups for roles (`GG_`) and domain local groups for resource access (`DL_`)
+- Added users to the global groups, then nested those inside the domain local groups
+- Created the folder `C:\Shares\SalesData` on DC01 and shared it as `\\DC01\SalesData`
+- Set NTFS permissions on the folder using the domain local groups
+
+### Access layout
+
+| Users                      | Global group   | Domain local group         | NTFS permission |
+| -------------------------- | -------------- | -------------------------- | --------------- |
+| Mark Henry, Tasha Withers  | `GG_Sales`     | `DL_SalesData_Modify`      | Modify          |
+| admin logon                | `GG_IT_Admins` | `DL_SalesData_FullControl` | Full control    |
+
+### Verification
+
+```
+Get-SmbShare SalesData
+icacls C:\Shares\SalesData
+whoami /groups
+```
+
+I gave certain users signed into 0CLIENT01 permission to view and modify data in `C:\Shares\SalesData` while not assigning `John Doe` any permissions. 
+
+
+---
+
+#### OU groups assignment
+Created and assigned new groups. Nested `GG_Sales` under `DL_SalesData_Modify` and `GG_IT_Admins` under `DL_SalesData_FullControl`.
+
+![List of newly created groups](groups-and-permissions/OU-Groups.png)
+
+---
+
+#### Icacls and share verification
+Showed verified share and icacls output on `DC01` VM.
+![Terminal showing share verification](groups-and-permissions/icacls-output.png)
+
+---
+
+#### Security tab verification
+This group was given certain permissions full control, essentially turning them into administrators.
+![Permissions for SalesData](groups-and-permissions/security-tab.png)
+
+---
+
+#### Permission successfully granted
+User `Mark Henry` is given permission to view and modify data at the location through `GG_Sales` and `DL_SalesData_Modify`.
+
+![Mark's successful file modification](groups-and-permissions/CLIENT01-proof.png)
+
+---
+
+#### Access gets denied
+User `John Smith` is denied access to view the data at the location and is given a permission error when an attempt is made.
+
+![John's denied access](groups-and-permissions/denied-access.png)
+
+---
