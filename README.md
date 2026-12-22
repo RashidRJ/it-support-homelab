@@ -36,16 +36,6 @@ I used `hostname`, `ipconfig /all`, and `ping` to confirm the config and tested 
 ![ipconfig verification #2](domain-controller-images/ipconfig-all_2.png)
 ![Ping test](domain-controller-images/ping-test.png)
 
-### Issues I ran into
-
-**Drives not being found during setup**
-- *Cause:* the VM had no virtual hard disk attached.
-- *Fix:* shut down the VM and manually added a 50 GB VDI disk on the SATA controller.
-
-**Reboot loop after installation**
-- *Cause:* Windows had installed, but the VM kept booting from the ISO instead of the hard disk.
-- *Fix:* removed the ISO from the virtual optical drive and changed hard disk to be first in boot priority.
-
 ---
 <br>
 
@@ -77,16 +67,51 @@ nslookup lab.local
 nslookup google.com
 ```
 
-![AD DS installation succeeded](active-directory-images/AD-DS-Installation.png)
-![Domain verification](active-directory-images/Domain-Ver.png)
+![AD DS install](active-directory-images/AD-DS-Installation.png)
+![Domain ver](active-directory-images/Domain-Ver.png)
 ![Active Directory Users and Computers](active-directory-images/AD-Users-and-Computers.png)
 ---
 
 ## Skills Practiced
 
-- VM creation, NAT and internal networking, snapshots
 - Static IP addressing and basic TCP/IP troubleshooting (`ipconfig`, `ping`, `nslookup`)
 - Active Directory Domain Services
 - DNS configuration and forwarders
 - User, group, and OU management in Active Directory
-- Documenting and troubleshooting
+
+---
+<br>
+
+## DHCP and Windows Client
+
+### Steps
+- Installed the **DHCP Server** role on DC01 and authorized it in Active Directory
+- Created a DHCP scope named `LabScope`:
+  - Range: `192.168.10.100` to `192.168.10.200`
+  - Subnet mask: `255.255.255.0`
+  - DNS server: `192.168.10.10`
+  - Default gateway
+- Created a second VM, `CLIENT01`, running Windows 11 Enterprise:
+  - 2 CPUs, 4 GB RAM, 64 GB virtual disk
+  - One network adapter on the internal network (`labnet`)
+
+### Verification
+On CLIENT01, I confirmed the following by using ipconfig /all:
+- IPv4 address: `192.168.10.100`
+- DHCP server: `192.168.10.10`
+- DNS server: `192.168.10.10`
+- DNS suffix: `lab.local`
+
+```
+ipconfig /all
+ping 192.168.10.10
+nslookup lab.local
+```
+
+![ipconfig all](dhcp-windows-images/ipconfig-success-conf.png)
+![CLIENT01 ipconfig](dhcp-windows-images/OU-CLIENT01-conf.png)
+![domain whoami](dhcp-windows-images/whoami-domain.png)
+
+### Issue I ran into
+Although there weren't many problems on this section, I ran into the issue where the client VM could not reach the DHCP server, so Windows
+assigned itself an address. To fix this, I matched the 'labnet' adapter name on both VMs then ran `ipconfig /release` & `ipconfig /renew`.
