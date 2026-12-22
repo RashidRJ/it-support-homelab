@@ -83,7 +83,7 @@ Confirmed that the domain exists and showed domain information using `nslookup`.
 ---
 
 #### ADUC verification
-Showed newly created users sorted into perspective roles.
+Showed newly created users sorted into respective OUs.
 ![Active Directory Users and Computers](active-directory-images/AD-Users-and-Computers.png)
 
 ---
@@ -130,7 +130,7 @@ Showed `IPv4` and `DHCP` both being enabled and online.
 ---
 
 #### CLIENT01 ipconfig
-Added `CLIENT01` as a VM under `DC01`. Moved it from the default `Computers` folder.
+Joined CLIENT01 to the domain and moved it to the Workstations OU.
 ![CLIENT01 ipconfig](dhcp-windows-images/OU-CLIENT01-conf.png).
 
 ---
@@ -189,7 +189,7 @@ Showed verified share and icacls output on `DC01` VM.
 ---
 
 #### Security tab verification
-This group was given certain permissions full control, essentially turning them into administrators.
+This group was given certain permissions giving them full control over the SalesData folder.
 ![Permissions for SalesData](groups-and-permissions/security-tab.png)
 
 ---
