@@ -28,13 +28,14 @@ Everything runs in VirtualBox on my own computer, and I documented each step, in
   - Subnet mask: `255.255.255.0`
   - Default gateway: none
   - Preferred DNS server: `192.168.10.10` (the server itself)
+    
+---
 
 ### Verification
-I used `hostname`, `ipconfig /all`, and `ping` to confirm the config and tested connectivity to both the server itself and the internet (`8.8.8.8`).
 
-![ipconfig verification #1](domain-controller-images/ipconfig-all_1.png)
-![ipconfig verification #2](domain-controller-images/ipconfig-all_2.png)
-![Ping test](domain-controller-images/ping-test.png)
+#### Pinging domain
+I used `hostname`, `ipconfig /all`, and `ping` to confirm the config and tested connectivity to both the server itself and the internet (`8.8.8.8`).
+![ipconfig and ping verification](domain-controller-images/ipconfig-ping-test.png)
 
 ---
 <br>
@@ -67,14 +68,29 @@ nslookup lab.local
 nslookup google.com
 ```
 
-![AD DS install](active-directory-images/AD-DS-Installation.png)
-![Domain ver](active-directory-images/Domain-Ver.png)
-![Active Directory Users and Computers](active-directory-images/AD-Users-and-Computers.png)
 ---
 
-## Skills Practiced
+#### AD DS successfully installed.
+I installed `AD DS`, allowing me to control everything from a single VM.
+![AD DS install](active-directory-images/AD-DS-Installation.png)
 
-- Static IP addressing and basic TCP/IP troubleshooting (`ipconfig`, `ping`, `nslookup`)
+---
+
+#### Domain Verification
+Confirmed that the domain exists and showed domain information using `nslookup`.
+![Domain ver](active-directory-images/Domain-Ver.png)
+
+---
+
+#### ADUC verification
+Showed newly created users sorted into perspective roles.
+![Active Directory Users and Computers](active-directory-images/AD-Users-and-Computers.png)
+
+---
+
+## Skills I practiced
+
+- Static IP addressing and basic TCP/IP troubleshooting with `ipconfig`, `ping`, and `nslookup`.
 - Active Directory Domain Services
 - DNS configuration and forwarders
 - User, group, and OU management in Active Directory
@@ -91,7 +107,7 @@ nslookup google.com
   - Subnet mask: `255.255.255.0`
   - DNS server: `192.168.10.10`
   - Default gateway
-- Created a second VM, `CLIENT01`, running Windows 11 Enterprise:
+- Created a second VM, `CLIENT01`, running Windows 11 Enterprise with:
   - 2 CPUs, 4 GB RAM, 64 GB virtual disk
   - One network adapter on the internal network (`labnet`)
 
@@ -107,9 +123,20 @@ ipconfig /all
 ping 192.168.10.10
 nslookup lab.local
 ```
-
+#### IPConfig verification
+Showed `IPv4` and `DHCP` both being enabled and online.
 ![ipconfig all](dhcp-windows-images/ipconfig-success-conf.png)
-![CLIENT01 ipconfig](dhcp-windows-images/OU-CLIENT01-conf.png)
+
+---
+
+#### CLIENT01 ipconfig
+Added `CLIENT01` as a VM under `DC01`. Moved it from the default `Computers` folder.
+![CLIENT01 ipconfig](dhcp-windows-images/OU-CLIENT01-conf.png).
+
+---
+
+#### Whoami confirmation
+Verified that user `johnsmith32` is in the domain. 
 ![domain whoami](dhcp-windows-images/whoami-domain.png)
 
 ### Issue I ran into
@@ -117,7 +144,7 @@ Although there weren't many problems on this section, I ran into the issue where
 assigned itself an address. To fix this, I matched the `labnet` adapter name on both VMs then ran `ipconfig /release` & `ipconfig /renew`.
 
 ---
-<b>
+<br>
 
 ## File Shares and Permissions
 
