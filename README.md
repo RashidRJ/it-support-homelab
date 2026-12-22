@@ -34,7 +34,7 @@ Everything runs in VirtualBox on my own computer, and I documented each step, in
 ### Verification
 
 #### Pinging domain
-I used `hostname`, `ipconfig /all`, and `ping` to confirm the config and tested connectivity to both the server itself and the internet (`8.8.8.8`).
+I used `hostname`, `ipconfig /all`, and `ping` to confirm the config and tested connection to the server itself and the internet.
 ![ipconfig and ping verification](domain-controller-images/ipconfig-ping-test.png)
 
 ---
