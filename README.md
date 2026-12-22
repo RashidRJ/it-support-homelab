@@ -114,4 +114,4 @@ nslookup lab.local
 
 ### Issue I ran into
 Although there weren't many problems on this section, I ran into the issue where the client VM could not reach the DHCP server, so Windows
-assigned itself an address. To fix this, I matched the 'labnet' adapter name on both VMs then ran `ipconfig /release` & `ipconfig /renew`.
+assigned itself an address. To fix this, I matched the `labnet` adapter name on both VMs then ran `ipconfig /release` & `ipconfig /renew`.
