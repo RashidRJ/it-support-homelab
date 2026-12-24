@@ -150,14 +150,17 @@ assigned itself an address. To fix this, I matched the `labnet` adapter name on 
 <br>
 
 ## File Shares and Permissions
-On this part, my goal was to give the Sales team access to a shared folder on `DC01` while showing those who are not members of `SalesData` being denied.
+The goal of this section was to give the Sales team access to a shared folder on `DC01` while showing those who are not members of `SalesData` being denied.
 
 ### Steps
 
-- Created a `Groups` OU with global groups for roles (`GG_`) and domain local groups for resource access (`DL_`)
-- Added users to the global groups, then nested those inside the domain local groups
+- Created a `Groups` OU to hold the security groups
+- Created global groups for roles `GG_Sales` & `GG_IT_Admins` and also domain local groups for access to the folders `DL_SalesData_Modify` & `DL_SalesData_FullControl`
+- Added users to the global groups, then nested those inside its domain local group
 - Created the folder `C:\Shares\SalesData` on DC01 and shared it as `\\DC01\SalesData`
-- Set NTFS permissions on the folder using the domain local groups
+- Set share permissions on the `Sharing` tab
+- Set NTFS permissions on the `Security` tab using the domain local groups, giving `modify` permission to `DL_SalesData_Modify` and `full control` to `DL_SalesData_FullControl`
+-  Signed into `CLIENT01`, both as an allowed and disallowed user to show them trying to get into the folder
 
 ### Access layout
 
@@ -174,7 +177,7 @@ icacls C:\Shares\SalesData
 whoami /groups
 ```
 
-I gave certain users signed into 0CLIENT01 permission to view and modify data in `C:\Shares\SalesData` while not assigning `John Doe` any permissions. 
+I gave certain users signed into 0CLIENT01 permission to view and modify data in `C:\Shares\SalesData` while not assigning `John Smith` any permissions. 
 
 
 ---
