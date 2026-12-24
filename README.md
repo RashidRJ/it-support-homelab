@@ -16,6 +16,7 @@ Everything runs in VirtualBox on my own computer, and I documented each step, in
 ---
 
 ## Building the Domain Controller
+For this first part, I wanted to build a Windows Server VM (`DC01`) on its own private lab network with a fixed IP address and make it the foundation for AD and the rest of the lab.
 
 ### Steps
 - Created the DC01 virtual machine in VirtualBox
@@ -41,6 +42,7 @@ I used `hostname`, `ipconfig /all`, and `ping` to confirm the config and tested 
 <br>
 
 ## Active Directory Domain Services
+The main goal of this step was to turn `DC01` into a domain controller and organize the lab's users into OUs so accounts could be managed in one place.
 
 ### Steps
 - Installed the **Active Directory Domain Services** role through Server Manager
@@ -99,6 +101,7 @@ Showed newly created users sorted into respective OUs.
 <br>
 
 ## DHCP and Windows Client
+For this part, I wanted to have a Windows 11 client get its network settings automatically from `DC01` and show how it joins the domain like an actual office computer.
 
 ### Steps
 - Installed the **DHCP Server** role on DC01 and authorized it in Active Directory
@@ -147,6 +150,7 @@ assigned itself an address. To fix this, I matched the `labnet` adapter name on 
 <br>
 
 ## File Shares and Permissions
+On this part, my goal was to give the Sales team access to a shared folder on `DC01` while showing those who are not members of `SalesData` being denied.
 
 ### Steps
 
