@@ -1,7 +1,7 @@
 # IT Support Home Lab
 
-A virtual lab I made to practice Windows Server admin, Active Directory, and common help desk troubleshooting.
-Everything runs in VirtualBox on my own computer, and I documented each step, including what went wrong, how I fixed it, and what I practiced.
+A virtual lab I'm currently making to practice Windows Server admin, Active Directory, and common help desk troubleshooting.
+Everything runs in VirtualBox on my own computer, and I'm documenting each step, including what went wrong, how I fixed it, and what I practiced.
 
 ## Lab Environment
 
@@ -104,7 +104,7 @@ Showed newly created users sorted into respective OUs.
 For this part, I wanted to have a Windows 11 client get its network settings automatically from `DC01` and show how it joins the domain like an actual office computer.
 
 ### Steps
-- Installed the **DHCP Server** role on DC01 and authorized it in Active Directory
+- Installed the **DHCP Server** role on `DC01` and authorized it in Active Directory
 - Created a DHCP scope named `LabScope`:
   - Range: `192.168.10.100` to `192.168.10.200`
   - Subnet mask: `255.255.255.0`
@@ -113,7 +113,7 @@ For this part, I wanted to have a Windows 11 client get its network settings aut
 - Created a second VM, `CLIENT01`, running Windows 11 Enterprise with:
   - 2 CPUs, 4 GB RAM, 64 GB virtual disk
   - One network adapter on the internal network (`labnet`)
-
+- Joined `lab.local` with `CLIENT01`
 ### Verification
 On CLIENT01, I confirmed the following by using ipconfig /all:
 - IPv4 address: `192.168.10.100`
