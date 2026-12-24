@@ -89,15 +89,6 @@ Showed newly created users sorted into respective OUs.
 ![Active Directory Users and Computers](active-directory-images/AD-Users-and-Computers.png)
 
 ---
-
-## Skills I practiced
-
-- Static IP addressing and basic TCP/IP troubleshooting with `ipconfig`, `ping`, and `nslookup`.
-- Active Directory Domain Services
-- DNS configuration and forwarders
-- User, group, and OU management in Active Directory
-
----
 <br>
 
 ## DHCP and Windows Client
@@ -134,7 +125,7 @@ Showed `IPv4` and `DHCP` both being enabled and online.
 
 #### CLIENT01 ipconfig
 Joined CLIENT01 to the domain and moved it to the Workstations OU.
-![CLIENT01 ipconfig](dhcp-windows-images/OU-CLIENT01-conf.png).
+![CLIENT01 ipconfig](dhcp-windows-images/OU-CLIENT01-conf.png)
 
 ---
 
