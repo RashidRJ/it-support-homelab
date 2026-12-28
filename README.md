@@ -3,6 +3,7 @@
 A virtual lab I'm currently making to practice Windows Server admin, Active Directory, and common help desk troubleshooting.
 Everything runs in VirtualBox on my own computer, and I'm documenting each step, including what went wrong, how I fixed it, and what I practiced.
 
+Connected project: AD User Automation]([IT support home lab](https://github.com/RashidRJ/AD-user-automation)
 ## Lab Environment
 
 | Component | Details |
