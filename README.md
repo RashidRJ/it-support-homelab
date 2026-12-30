@@ -206,3 +206,63 @@ User `John Smith` is denied access to view the data at the location and is given
 ![John's denied access](groups-and-permissions/denied-access.png)
 
 ---
+
+<br>
+
+## Mapping a Drive with Group Policy
+The goal of this section was to give the Sales team the `SalesData` share as an `S:` drive when they sign in without setting it up by hand on each computer, while users outside of Sales don't get it.
+
+### Steps
+
+- Created a GPO named `Map S Drive - Sales` and linked it to `lab.local`
+- Set the security filtering to `GG_Sales` and removed `Authenticated Users` so only Sales team members get the policy
+- Gave `Authenticated Users` the `Read` permission on the `Delegation` tab, since the computer needs to read a policy before it can apply to a user
+- Added a mapped drive under `User Configuration > Preferences > Windows Settings > Drive Maps` that points `S:` to `\\DC01\SalesData`
+
+I linked the GPO to the domain instead of the `Sales` OU so that `gpresult` could also show why a user outside of Sales doesn't get the drive.
+
+### Who gets the drive
+
+| User       | OU          | In `GG_Sales` | Gets `S:` | `gpresult` shows                |
+| ---------- | ----------- | ------------- | --------- | ------------------------------- |
+| Mark Henry | `Sales`     | Yes           | Yes       | Applied                         |
+| John Smith | `Employees` | No            | No        | Filtered out, Denied (Security) |
+
+### Verification
+
+On DC01:
+```powershell
+Get-GPPermission -Name "Map S Drive - Sales" -All | Format-Table @{n='Who';e={$_.Trustee.Name}}, Permission
+```
+
+On CLIENT01, as each user:
+```
+gpresult /r /scope user
+```
+
+---
+
+#### GPO permissions
+`GG_Sales` can apply the policy, while `Authenticated Users` can only read it.
+
+![GPO permissions in PowerShell](GGSales-auth.png)
+
+---
+
+#### Drive mapped for Sales
+`Mark Henry` gets the `S:` drive, and `gpresult` lists the policy as applied.
+
+![Mark's S: drive and gpresult output](group-policy-images/mhenry-mapped.png)
+
+---
+
+#### Drive not mapped outside of Sales
+`John Smith` doesn't get the drive, and `gpresult` shows the policy as `Denied (Security)`.
+
+![John's gpresult output with no S: drive](group-policy-images/jsmith-not-mapped.png)
+
+### Issue I ran into
+John didn't get the drive, but his `gpresult` didn't list the policy at all, so it couldn't show why. The output showed that his policy was last applied a while earlier, so the results were out of date. To fix this, I ran `gpupdate /force` as John and then `gpresult` again, which showed the policy as filtered out.
+
+
+---
