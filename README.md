@@ -245,7 +245,7 @@ gpresult /r /scope user
 #### GPO permissions
 `GG_Sales` can apply the policy, while `Authenticated Users` can only read it.
 
-![GPO permissions in PowerShell](GGSales-auth.png)
+![GPO permissions in PowerShell](group-policy-images/GGSales-auth.png)
 
 ---
 
