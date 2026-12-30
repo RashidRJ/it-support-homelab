@@ -60,8 +60,10 @@ The main goal of this step was to turn `DC01` into a domain controller and organ
 ```
 lab.local
 ├── Employees      (standard test users)
+├── Sales          (Sales team users)
 ├── IT             (admin account)
-└── Workstations   (reserved for client computers)
+├── Groups         (security groups)
+└── Workstations   (client computers)
 ```
 
 ### Verification
