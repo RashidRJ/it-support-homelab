@@ -171,7 +171,7 @@ icacls C:\Shares\SalesData
 whoami /groups
 ```
 
-I gave certain users signed into 0CLIENT01 permission to view and modify data in `C:\Shares\SalesData` while not assigning `John Smith` any permissions. 
+I gave certain users signed into CLIENT01 permission to view and modify data in `C:\Shares\SalesData` while not assigning `John Smith` any permissions. 
 
 
 ---
