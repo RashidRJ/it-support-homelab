@@ -266,5 +266,69 @@ gpresult /r /scope user
 ### Issue I ran into
 John didn't get the drive, but his `gpresult` didn't list the policy at all, so it couldn't show why. The output showed that his policy was last applied a while earlier, so the results were out of date. To fix this, I ran `gpupdate /force` as John and then `gpresult` again, which showed the policy as filtered out.
 
-
 ---
+
+<br> 
+ 
+
+## Password and Account Lockout Policies
+This section is to make a custom password policy for the entire domain, lock an account after too many attempts, then reset the user from `DC01` like you would in a professional environment.
+ 
+### Steps
+ 
+- Changed the `Default Domain Policy`, since domain accounts only follow the password and lockout settings set at the top of the domain, not on an OU
+- Set the minimum password length under `Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Password Policy`
+- Set the three lockout settings under `Account Lockout Policy` in the same place
+- Ran `gpupdate /force` on `DC01` and checked the new values in PowerShell
+- Entered wrong passwords for `John Smith` on `CLIENT01` until his account locked
+- Found the locked account from `DC01` and unlocked it
+ 
+### Policy settings
+ 
+| Setting | Value | Why |
+| ----------------------------------- | ------------- | ------------------------------------------------------------- |
+| Minimum password length | 14 characters | Longer passwords are harder to guess |
+| Account lockout threshold | 10 attempts | Stops repeated guessing but still allows for typos |
+| Account lockout duration | 30 minutes | The account unlocks by itself if nobody unlocks it first |
+| Reset account lockout counter after | 30 minutes | Wrong attempts stop counting after this long |
+ 
+I left the other password settings as they were: complexity on, the last 24 passwords remembered, and a maximum age of 42 days.
+ 
+### Verification
+ 
+On DC01:
+```powershell
+# Check the policy
+Get-ADDefaultDomainPasswordPolicy
+ 
+# Find locked accounts
+Search-ADAccount -LockedOut
+ 
+# Unlock the user and check it worked
+Unlock-ADAccount JohnSmith32
+Get-ADUser JohnSmith32 -Properties LockedOut
+```
+ 
+---
+ 
+#### Policy applied
+`DC01` shows the new password length and lockout settings for `lab.local`.
+ 
+![Password and lockout policy in PowerShell](lockout-images/pw-policy-verification.png)
+ 
+---
+ 
+#### Account locked out
+`John Smith` can't sign in to `CLIENT01` after too many wrong passwords.
+ 
+![John's locked out message on CLIENT01](lockout-images/locked-account.png)
+ 
+---
+ 
+#### Account unlocked from DC01
+`Search-ADAccount` shows John's account as locked. After `Unlock-ADAccount`, `LockedOut` changes to `False`.
+ 
+![John's account before and after unlocking](lockout-images/locked-unlocked-verfication.png)
+ 
+---
+ 
